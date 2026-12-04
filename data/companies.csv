@@ -1,0 +1,25 @@
+account_key,name,segment,arr_eur,contract_seats,renewal_in_days,customer_since_days,csm_sentiment,sentiment_note,last_touch_days
+halvorsen-freight.example,Halvorsen Freight,Enterprise,186000,420,41,1150,Concerned,"Our champion, the Head of Operations, left six weeks ago. Her replacement has not logged in yet.",38
+brightwater-clinics.example,Brightwater Clinics,Mid-Market,64000,150,210,640,Neutral,Scheduling sync with their EHR broke after their upgrade last week. The IT lead is frustrated.,6
+orchard-and-vale.example,Orchard & Vale,Mid-Market,48000,120,300,72,Neutral,"Kick-off went well, but their admin went on leave straight after it.",52
+kestrel-capital.example,Kestrel Capital,Enterprise,242000,380,150,1900,Concerned,The CFO asked for a usage and ROI summary ahead of their next budget review.,21
+lumen-robotics.example,Lumen Robotics,Mid-Market,72000,160,78,820,Positive,They are hiring heavily in support and asked about adding another team.,12
+tidewell-insurance.example,Tidewell Insurance,Enterprise,158000,350,260,1400,Neutral,Steady account. Quarterly check-in is booked for February.,30
+northgate-retail.example,Northgate Retail,Mid-Market,56000,140,28,1050,Positive,Happy customer. The renewal paperwork is with their procurement team.,9
+pemberton-labs.example,Pemberton Labs,SMB,18000,40,190,500,Neutral,"Several small how-to questions this month, nothing urgent.",15
+corvid-analytics.example,Corvid Analytics,SMB,22000,50,112,700,Neutral,No recent contact. The last QBR was cancelled by the customer.,74
+saltmarsh-energy.example,Saltmarsh Energy,Enterprise,205000,450,95,1600,Neutral,Two business units use the product heavily. A third barely uses it.,19
+fernhill-education.example,Fernhill Education,Mid-Market,41000,110,55,900,Concerned,They moved budget to a competitor pilot in one region.,27
+juniper-mobility.example,Juniper Mobility,SMB,15000,35,240,95,Positive,Fast start. The admin finished setup in the first week.,11
+ashby-logistics.example,Ashby Logistics,Mid-Market,52000,130,200,971,Neutral,Engaged admin. Monthly office hours are well attended.,30
+redfern-partners.example,Redfern Partners,SMB,16000,40,175,1683,Positive,No concerns raised. The sponsor joined the last QBR.,11
+copperline-telecom.example,Copperline Telecom,Enterprise,176000,400,130,1731,Neutral,Rolling the product out to a second team next quarter.,23
+whitlock-foods.example,Whitlock Foods,Mid-Market,47000,120,243,1658,Positive,Quiet but healthy. Usage is steady week to week.,34
+marlowe-legal.example,Marlowe Legal,SMB,21000,45,166,1178,Neutral,Engaged admin. Monthly office hours are well attended.,28
+stonebridge-health.example,Stonebridge Health,Enterprise,214000,460,201,1633,Neutral,No concerns raised. The sponsor joined the last QBR.,19
+quill-and-co.example,Quill & Co,SMB,12000,30,131,846,Neutral,Rolling the product out to a second team next quarter.,34
+belmont-hotels.example,Belmont Hotels,Mid-Market,61000,150,134,1692,Neutral,Quiet but healthy. Usage is steady week to week.,33
+ironwood-manufacturing.example,Ironwood Manufacturing,Enterprise,168000,380,193,1354,Neutral,Engaged admin. Monthly office hours are well attended.,20
+harbourview-bank.example,Harbourview Bank,Enterprise,230000,500,274,887,Neutral,No concerns raised. The sponsor joined the last QBR.,26
+elmstead-media.example,Elmstead Media,SMB,19000,45,192,526,Positive,Rolling the product out to a second team next quarter.,5
+greyfield-software.example,Greyfield Software,Mid-Market,58000,140,147,864,Positive,Quiet but healthy. Usage is steady week to week.,28

@@ -1,0 +1,36 @@
+account_key,ticket_id,priority,status,opened_days_ago,subject
+halvorsen-freight.example,T-0001,P3,closed,55,How to bulk-edit user roles
+brightwater-clinics.example,T-0002,P1,open,4,EHR scheduling sync failing for all clinics
+brightwater-clinics.example,T-0003,P2,open,6,Appointment reminders sending twice
+brightwater-clinics.example,T-0004,P2,open,9,Permissions not applying to new users
+brightwater-clinics.example,T-0005,P3,open,12,Question about the dashboard date filter
+brightwater-clinics.example,T-0006,P3,closed,40,How to set up a team workspace
+kestrel-capital.example,T-0007,P3,closed,39,How to set up a team workspace
+kestrel-capital.example,T-0008,P3,closed,74,CSV import column mapping
+lumen-robotics.example,T-0009,P3,closed,60,How to bulk-edit user roles
+lumen-robotics.example,T-0010,P2,closed,27,Permissions not applying to new users
+tidewell-insurance.example,T-0011,P2,closed,54,Permissions not applying to new users
+northgate-retail.example,T-0012,P3,closed,27,CSV import column mapping
+pemberton-labs.example,T-0013,P3,open,3,Question about the dashboard date filter
+pemberton-labs.example,T-0014,P3,open,8,How to set up a team workspace
+pemberton-labs.example,T-0015,P3,open,13,How to bulk-edit user roles
+saltmarsh-energy.example,T-0016,P2,open,10,Permissions not applying to new users
+fernhill-education.example,T-0017,P3,closed,76,Request for an API rate-limit increase
+fernhill-education.example,T-0018,P3,open,8,Request for an API rate-limit increase
+juniper-mobility.example,T-0019,P3,closed,37,Question about the dashboard date filter
+ashby-logistics.example,T-0020,P3,closed,40,Request for an API rate-limit increase
+redfern-partners.example,T-0021,P3,closed,24,How to bulk-edit user roles
+redfern-partners.example,T-0022,P3,open,10,CSV import column mapping
+copperline-telecom.example,T-0023,P3,closed,74,How to bulk-edit user roles
+marlowe-legal.example,T-0024,P3,closed,65,Request for an API rate-limit increase
+marlowe-legal.example,T-0025,P3,closed,46,Question about the dashboard date filter
+stonebridge-health.example,T-0026,P3,closed,55,Request for an API rate-limit increase
+stonebridge-health.example,T-0027,P3,closed,48,How to set up a team workspace
+quill-and-co.example,T-0028,P3,open,5,How to set up a team workspace
+belmont-hotels.example,T-0029,P3,open,17,Request for an API rate-limit increase
+ironwood-manufacturing.example,T-0030,P3,closed,40,Question about the dashboard date filter
+ironwood-manufacturing.example,T-0031,P3,closed,36,How to set up a team workspace
+ironwood-manufacturing.example,T-0032,P3,open,16,How to bulk-edit user roles
+elmstead-media.example,T-0033,P3,open,18,Request for an API rate-limit increase
+greyfield-software.example,T-0034,P2,closed,76,Permissions not applying to new users
+greyfield-software.example,T-0035,P3,closed,57,CSV import column mapping
