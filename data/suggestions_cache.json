@@ -1,0 +1,187 @@
+{
+  "halvorsen-freight.example": {
+    "facts_hash": "ad82ad2ec6e1560e",
+    "model": "claude-opus-5-5",
+    "generated_on": "2026-12-04",
+    "draft": {
+      "play_id": "renewal_prep",
+      "why": "Renews in 41 days with the champion gone: the Head of Operations left six weeks ago and her replacement has not logged in. Weekly active users are down 42% (from about 300 to 152) and only 39% of 420 seats are active. No open tickets, so this is a relationship and adoption risk, and there has been no CSM contact for 38 days.",
+      "signals_cited": [
+        "renewal_window",
+        "csm_note",
+        "usage_decline",
+        "low_utilisation",
+        "csm_sentiment"
+      ],
+      "task_subject": "Halvorsen Freight: meet the new Head of Operations before renewal",
+      "task_body": "Goal: get time with the new Head of Operations, confirm who signs the renewal in 41 days and how the decision will be made.\nPrepare: weekly active users trend (306 to 152), seat use (39% of 420), and the outcomes the team achieved under the previous Head of Operations.\nOffer a short onboarding session for her and enablement for the teams that have gone quiet.\nQuestion to answer: who owns the renewal decision now, and what does she need to see to renew?"
+    }
+  },
+  "fernhill-education.example": {
+    "facts_hash": "69e436575ceaf8c4",
+    "model": "claude-opus-5-5",
+    "generated_on": "2026-12-04",
+    "draft": {
+      "play_id": "renewal_prep",
+      "why": "Fernhill renews in 55 days and has moved budget to a competitor pilot in one region, per the CSM note. Weekly active users are down 18% on the prior four weeks (79 to 45 over twelve weeks), with only 47% of 110 seats active. Sentiment is Concerned and the last touch was 27 days ago.",
+      "signals_cited": [
+        "renewal_window",
+        "csm_note",
+        "csm_sentiment",
+        "usage_decline",
+        "low_utilisation",
+        "weekly_usage"
+      ],
+      "task_subject": "Fernhill Education: confirm renewal decision maker and competitor pilot scope",
+      "task_body": "Goal: confirm who decides the renewal and how, and get the competitor pilot discussed openly.\nBring: the weekly active user trend (79 down to 45), seat use (47% of 110) and outcomes from active teams.\nOffer enablement for the teams that have gone quiet and follow up on the open P3 API rate-limit request.\nKey question: what would the competitor pilot need to show for them to move more budget away from us?"
+    }
+  },
+  "kestrel-capital.example": {
+    "facts_hash": "d8d666f1168ce7c2",
+    "model": "claude-opus-5-5",
+    "generated_on": "2026-12-04",
+    "draft": {
+      "play_id": "exec_check_in",
+      "why": "The CFO wants a usage and ROI summary before their budget review, and sentiment is Concerned on a €242k account. Weekly active users have fallen from 303 to 179 over 12 weeks (down 17% on the prior 4 weeks), with only 50% of 380 seats active, so the numbers need careful framing. Renewal is 150 days out; last touch was 21 days ago.",
+      "signals_cited": [
+        "csm_sentiment",
+        "csm_note",
+        "usage_decline",
+        "low_utilisation",
+        "arr",
+        "weekly_usage",
+        "seat_count"
+      ],
+      "task_subject": "Kestrel Capital: set up leader meeting with CFO before budget review",
+      "task_body": "Goal: get one of our leaders in front of the CFO with the usage and ROI summary they asked for, ahead of their budget review.\nPrepare: the 12-week active user trend (303 to 179), seat utilisation (50% of 380), and the outcomes the most active teams are getting.\nBring a short plan to re-engage the teams that have gone quiet, so the decline is addressed rather than just reported.\nQuestion to answer: what result does the CFO need to see to keep Kestrel's budget for us intact?"
+    }
+  },
+  "brightwater-clinics.example": {
+    "facts_hash": "79aaa1c2b59c73bd",
+    "model": "claude-opus-5-5",
+    "generated_on": "2026-12-04",
+    "draft": {
+      "play_id": "support_escalation",
+      "why": "A P1 has been open for 4 days: EHR scheduling sync is failing for all clinics since their upgrade, and the IT lead is frustrated. It sits on top of 3 other open tickets, including duplicate appointment reminders. Usage is broadly steady (-1.6% over four weeks), though the latest week dropped to 97 from 113, possibly the sync failure starting to bite.",
+      "signals_cited": [
+        "open_p1",
+        "ticket_load",
+        "csm_note",
+        "weekly_usage",
+        "csm_sentiment"
+      ],
+      "task_subject": "Brightwater Clinics: escalate EHR sync P1 and agree updates with IT lead",
+      "task_body": "Goal: get a named engineer on the EHR scheduling sync P1 and reset trust with their frustrated IT lead.\nPrepare: P1 status and timeline, details of their EHR upgrade, and the two P2s (duplicate reminders, permissions for new users).\nOffer a fixed update cadence and be the single point of contact until it is resolved.\nAsk: what are clinics doing for scheduling right now, and what workaround would ease the pressure today?"
+    }
+  },
+  "orchard-and-vale.example": {
+    "facts_hash": "ab820767a8f066c4",
+    "model": "claude-opus-5-5",
+    "generated_on": "2026-12-04",
+    "draft": {
+      "play_id": "adoption_outreach",
+      "why": "Customer for 72 days but only 19% of 120 seats active (24 weekly users), and no CSM touch in 52 days. Usage is climbing, up 36% on the prior four weeks, but slowly; the admin went on leave straight after kick-off, which likely explains the stall in rollout.",
+      "signals_cited": [
+        "onboarding_drift",
+        "no_recent_touch",
+        "csm_sentiment",
+        "csm_note",
+        "weekly_usage",
+        "seat_count"
+      ],
+      "task_subject": "Orchard & Vale: restart rollout and confirm who owns admin",
+      "task_body": "Goal: get the rollout moving again after the admin's leave and reach more of the 120 seats.\nPrepare: weekly active users by team (24 now, 19% of seats) to show which teams have not started.\nOffer: targeted enablement sessions for the inactive teams and help with seat provisioning.\nQuestion to answer: who is running the rollout while the admin is away, and when do they return?"
+    }
+  },
+  "corvid-analytics.example": {
+    "facts_hash": "0a0bf2fcb9e62fa1",
+    "model": "claude-opus-5-5",
+    "generated_on": "2026-12-04",
+    "draft": {
+      "play_id": "adoption_outreach",
+      "why": "Only 53% of 50 seats are active and weekly users have drifted from 32 to 28, down 7% over the last four weeks. Nobody has spoken to Corvid in 74 days and they cancelled the last QBR, so we don't know why. Renewal is 112 days out, which leaves time to fix adoption before the commercial conversation.",
+      "signals_cited": [
+        "low_utilisation",
+        "no_recent_touch",
+        "csm_note",
+        "weekly_usage",
+        "renewal_window"
+      ],
+      "task_subject": "Corvid Analytics: re-establish contact and find out why 23 seats sit idle",
+      "task_body": "Goal: reopen contact after 74 days of silence and the cancelled QBR, and understand the low seat use.\nBring: weekly active users (32 down to 28) and the 27 of 50 seats in use, broken down by team if available.\nOffer: short targeted enablement sessions for the teams that have gone quiet.\nKey question: what is stopping the other 23 seat holders from using the product?"
+    }
+  },
+  "lumen-robotics.example": {
+    "facts_hash": "26da0cfe3d8edf65",
+    "model": "claude-opus-5-5",
+    "generated_on": "2026-12-04",
+    "draft": {
+      "play_id": "value_review",
+      "why": "Lumen Robotics is growing into its contract: 99% of 160 seats active and weekly active users up 5% to 162, now above contract. They renew in 78 days, are hiring heavily in support and asked about adding another team. Use their usage numbers to show outcomes and scope the extra team ahead of the renewal conversation.",
+      "signals_cited": [
+        "expansion_signal",
+        "renewal_window",
+        "weekly_usage",
+        "seat_count",
+        "csm_note"
+      ],
+      "task_subject": "Lumen Robotics: run a value review and scope the new support team",
+      "task_body": "Goal: review outcomes from the past period and agree goals for the next contract term.\nBring: weekly active users trend (138 to 162), 99% seat utilisation against 160 seats, and a seat and pricing option for an additional team.\nAgree who owns the renewal decision and confirm the timeline, given the 78-day window.\nQuestion to answer: how many people will the new support team need, and when do they start?"
+    }
+  },
+  "saltmarsh-energy.example": {
+    "facts_hash": "5f0198fb1c910e99",
+    "model": "claude-opus-5-5",
+    "generated_on": "2026-12-04",
+    "draft": {
+      "play_id": "adoption_outreach",
+      "why": "Only 52% of 450 seats are active, and your note says one of three business units barely uses the product, while the other two use it heavily. Usage is flat (about 239 weekly users, +0.9%), so this is a stuck pocket rather than a decline. With renewal in 95 days, getting that third unit going now strengthens the renewal case.",
+      "signals_cited": [
+        "low_utilisation",
+        "csm_note",
+        "weekly_usage",
+        "renewal_window",
+        "seat_count"
+      ],
+      "task_subject": "Saltmarsh Energy: find out what is blocking the low-usage business unit",
+      "task_body": "Goal: understand why the third business unit barely uses the product and agree a targeted enablement plan.\nPrepare: seat utilisation by business unit (52% of 450 overall) and how the two heavy-use units work, as examples.\nCheck whether the open P2 on permissions not applying to new users is stopping that unit from onboarding.\nQuestion to answer: what is stopping this team using it day to day, and who on their side owns fixing it?"
+    }
+  },
+  "northgate-retail.example": {
+    "facts_hash": "3d2277f0ea1da2b0",
+    "model": "claude-opus-5-5",
+    "generated_on": "2026-12-04",
+    "draft": {
+      "play_id": "value_review",
+      "why": "Northgate Retail renews in 28 days and the paperwork is already with their procurement team. The account looks healthy: weekly active users are steady at around 108–116 (up 1.1% over the last four weeks), 80% of the 140 seats are in use and there are no open tickets. Use their own usage numbers to back the renewal and agree next-period goals.",
+      "signals_cited": [
+        "renewal_window",
+        "csm_note",
+        "weekly_usage",
+        "seat_count",
+        "open_tickets"
+      ],
+      "task_subject": "Northgate Retail: run a value review ahead of the 28-day renewal",
+      "task_body": "Goal: confirm the outcomes Northgate got this year and agree goals for the next period before renewal.\nBring: the 12-week active-user trend (steady at 108–116, latest 115), the 80% seat utilisation on 140 seats and the clean support record.\nPrepare: a short list of next-period goals, such as getting the remaining ~25 idle seats into use.\nAsk: Is anything holding up the renewal paperwork with procurement, and who signs it off?"
+    }
+  },
+  "tidewell-insurance.example": {
+    "facts_hash": "fec6698cd71d00b1",
+    "model": "claude-opus-5-5",
+    "generated_on": "2026-12-04",
+    "draft": {
+      "play_id": "adoption_outreach",
+      "why": "Weekly active users have slid steadily from 262 to 180 over 12 weeks, down 17% on the prior four weeks, and only 55% of 350 seats are active. The CSM note calls it steady with a quarterly check-in booked, but usage says otherwise. With renewal 260 days out and no open tickets, there is time to fix adoption before it becomes a renewal risk.",
+      "signals_cited": [
+        "usage_decline",
+        "low_utilisation",
+        "csm_sentiment",
+        "csm_note",
+        "weekly_usage",
+        "seat_count"
+      ],
+      "task_subject": "Tidewell Insurance: find out which teams have gone quiet",
+      "task_body": "Goal: understand why weekly active users fell from 262 to 180 and agree an enablement plan.\nPrepare: the 12-week usage trend and a breakdown of the roughly 156 idle seats by team, if available.\nUse the booked quarterly check-in, or bring it forward, rather than waiting for it to come round.\nOffer targeted training or a workflow session for the teams with the lowest usage.\nKey question: what has changed for the teams that stopped using the product?"
+    }
+  }
+}

@@ -2,7 +2,8 @@
 data/suggestions_cache.json, so the public demo shows real Claude output
 without an API key on the hosted app.
 
-    python scripts/build_suggestion_cache.py
+    python scripts/build_suggestion_cache.py          # drafts only missing or stale entries
+    python scripts/build_suggestion_cache.py --all    # redrafts everything
 
 Needs ANTHROPIC_API_KEY in .env. Drafts are made for every account in the
 "Act today" and "Watch" tiers. Each entry stores a hash of the exact facts
@@ -10,6 +11,7 @@ it was drafted from; if the demo data, prompt or model changes, the app
 ignores the stale entry instead of showing an out-of-date explanation.
 """
 import json
+import sys
 from datetime import date
 
 import _bootstrap  # noqa: F401
@@ -29,12 +31,19 @@ def main():
     companies, usage, tickets = load_demo()
     book = scoring.build_book(companies, usage, tickets)
     flagged = book[book["tier"].isin([C.TIER_ACT, C.TIER_WATCH])]
-    facts = [scoring.fact_sheet(row, usage, tickets) for _, row in flagged.iterrows()]
-    print(f"Drafting {len(facts)} accounts with {suggest.MODEL}...")
-    drafts = suggest.draft_many(client, facts)
+    old = {} if "--all" in sys.argv else suggest.load_cache(CACHE_PATH)
+    cache, todo = {}, []
+    for _, row in flagged.iterrows():
+        f = scoring.fact_sheet(row, usage, tickets)
+        if suggest.from_cache(old, row["account_key"], f):
+            cache[row["account_key"]] = old[row["account_key"]]  # still current: keep the reviewed draft
+        else:
+            todo.append((row, f))
+    print(f"{len(cache)} drafts still current. Drafting {len(todo)} with {suggest.MODEL}...")
+    drafts = suggest.draft_many(client, [f for _, f in todo])
 
-    cache, problems = {}, []
-    for (_, row), f, d in zip(flagged.iterrows(), facts, drafts):
+    problems = []
+    for (row, f), d in zip(todo, drafts):
         if d["source"] != "claude":
             problems.append(f"{row['name']}: {d['source_note']}")
             continue

@@ -118,12 +118,32 @@ def _claude_draft(facts_json):
     return suggest.draft_with_claude(suggest.make_client(), json.loads(facts_json))
 
 
+@st.cache_data(show_spinner=False, max_entries=20)
+def _claude_drafts_for_book(facts_jsons):
+    """Live mode: draft every flagged account in parallel, once per data load,
+    so moving between accounts afterwards is instant."""
+    facts_list = [json.loads(f) for f in facts_jsons]
+    drafts = suggest.draft_many(suggest.make_client(), facts_list, max_workers=5)
+    return {suggest.facts_hash(f): d for f, d in zip(facts_list, drafts)}
+
+
+live_drafts = {}
+if mode == "live" and client is not None:
+    flagged = book[book["tier"].isin([C.TIER_ACT, C.TIER_WATCH])]
+    facts_jsons = tuple(json.dumps(scoring.fact_sheet(r, usage, tickets), sort_keys=True)
+                        for _, r in flagged.iterrows())
+    with st.spinner(f"Claude is drafting next steps for {len(facts_jsons)} flagged accounts…"):
+        live_drafts = _claude_drafts_for_book(facts_jsons)
+
+
 def draft_for(row):
     facts = scoring.fact_sheet(row, usage, tickets)
     if mode == "demo":
         cached = suggest.from_cache(cache, row["account_key"], facts)
         if cached:
             return cached
+    if suggest.facts_hash(facts) in live_drafts:
+        return live_drafts[suggest.facts_hash(facts)]
     if client is not None:
         with st.spinner("Claude is drafting a next step…"):
             return _claude_draft(json.dumps(facts, sort_keys=True))
@@ -185,7 +205,7 @@ view = st.segmented_control(
 shown = book if view == "All accounts" else book[book["tier"] == view]
 shown = shown.reset_index(drop=True)
 
-left, right = st.columns([11, 10], gap="large")
+left, right = st.columns([13, 10], gap="large")
 
 # ── focus list ───────────────────────────────────────────────────────────────
 with left:
@@ -195,9 +215,10 @@ with left:
         "Score": shown["score"],
         "Why": shown["top_reason"],
         "ARR": [f"€{v / 1000:,.0f}K" for v in shown["arr_eur"]],
-        "Renews in": shown["renewal_in_days"],
-        "Status": [status.get(k, "") for k in shown["account_key"]],
+        "Renews": shown["renewal_in_days"],
     })
+    if status:  # only once something has been decided, to keep the list narrow
+        table["Status"] = [status.get(k, "") for k in shown["account_key"]]
     event = st.dataframe(
         table, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row",
         key=f"list_{view}", height=min(38 + 35 * len(table), 560),
@@ -206,7 +227,7 @@ with left:
             "Score": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%d", width="small"),
             "Why": st.column_config.TextColumn(width="medium"),
             "ARR": st.column_config.TextColumn(width="small"),
-            "Renews in": st.column_config.NumberColumn(format="%d d", width="small"),
+            "Renews": st.column_config.NumberColumn(format="in %d d", width="small"),
             "Status": st.column_config.TextColumn(width="small"),
         },
     )
@@ -293,7 +314,7 @@ with right:
                 st.info(f"Rejected: {done['reject_reason']}. Logged so the drafts can be improved.")
         else:
             subject = st.text_input("Task", value=draft["task_subject"], key=f"subj_{key}", max_chars=120)
-            body = st.text_area("Notes", value=draft["task_body"], key=f"body_{key}", height=130)
+            body = st.text_area("Notes", value=draft["task_body"], key=f"body_{key}", height=200)
             st.markdown(f"<div class='muted'>Creates a {play.task_type.lower()} task, {play.priority.lower()} "
                         f"priority, due in {play.due_in_days} day{'s' if play.due_in_days != 1 else ''}, on this company"
                         f"{'' if mode == 'live' else ' (demo mode: logged only)'}.</div>", unsafe_allow_html=True)
@@ -325,13 +346,15 @@ with right:
                 st.session_state.log.append(entry)
                 st.rerun()
 
-# ── today's decisions ────────────────────────────────────────────────────────
+# ── today's decisions (under the list, where there is room) ─────────────────
 if st.session_state.log:
-    st.divider()
-    st.markdown("#### Today's decisions")
-    log = pd.DataFrame(st.session_state.log)
-    st.dataframe(
-        log[["account", "decision", "play_id", "final_subject", "reject_reason", "hubspot_task_id"]].rename(columns={
-            "account": "Account", "decision": "Decision", "play_id": "Play", "final_subject": "Task",
-            "reject_reason": "Reject reason", "hubspot_task_id": "HubSpot task"}),
-        hide_index=True, width="stretch")
+    with left:
+        st.markdown("#### Today's decisions")
+        log = pd.DataFrame(st.session_state.log).fillna("")
+        st.dataframe(
+            log[["account", "decision", "final_subject", "reject_reason"]].rename(columns={
+                "account": "Account", "decision": "Decision", "final_subject": "Task",
+                "reject_reason": "Reject reason"}),
+            hide_index=True, width="stretch")
+        st.caption("Each decision is logged with Claude's original draft next to what you sent, "
+                   "so the drafts can be judged and improved over time.")

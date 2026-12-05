@@ -7,3 +7,5 @@ venv/
 decisions.jsonl
 .pytest_cache/
 .claude/
+.env.*
+!.env.example

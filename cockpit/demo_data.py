@@ -48,7 +48,7 @@ ACCOUNTS = [
      "They are hiring heavily in support and asked about adding another team.",
      12, "expansion"),
     ("Tidewell Insurance", "Enterprise", 158_000, 350, 260, 1_400, "Neutral",
-     "Steady account. Quarterly check-in is booked for February.",
+     "Steady account. The next quarterly check-in is already booked.",
      30, "slow_decline"),
     ("Northgate Retail", "Mid-Market", 56_000, 140, 28, 1_050, "Positive",
      "Happy customer. The renewal paperwork is with their procurement team.",

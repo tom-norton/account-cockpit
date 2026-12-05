@@ -172,7 +172,10 @@ class HubSpot:
     # ── the one write the app makes ──────────────────────────────────────────
     def create_task(self, company_id, subject, body, task_type, priority, due_in_days, owner_id=None):
         """Creates a task and associates it with the company. Returns the task id."""
-        due = datetime.now(timezone.utc).replace(hour=9, minute=0, second=0, microsecond=0) + timedelta(days=due_in_days)
+        # Count days from the CSM's local date, so "due in 1 day" approved on a
+        # Friday evening is Saturday, not Sunday once UTC has rolled over.
+        due_day = date.today() + timedelta(days=due_in_days)
+        due = datetime(due_day.year, due_day.month, due_day.day, 9, 0, tzinfo=timezone.utc)
         props = {
             "hs_timestamp": due.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
             "hs_task_subject": subject,
