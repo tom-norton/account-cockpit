@@ -1,0 +1,31 @@
+name: Keep live demo awake
+
+# Opens the public demo in a real headless browser every 4 hours, well inside
+# Community Cloud's inactivity window. See scripts/keep_awake.py for why a
+# curl ping isn't enough. A failed run means the app didn't come up; GitHub
+# emails the repo owner.
+#
+# GitHub pauses scheduled workflows in a repo with no commits for 60 days.
+# If that happens, re-enable it from the Actions tab (GitHub emails a warning
+# first).
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright and Chromium
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Visit the app
+        run: python scripts/keep_awake.py https://controlroom.streamlit.app/

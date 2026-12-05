@@ -2,7 +2,7 @@
 
 A customer success manager's morning view. It shows which accounts need them today and why, with a drafted next step for each that the CSM approves, edits or rejects before anything is written to the CRM.
 
-**[Live demo](#)** · Built by [Tom Norton](https://www.linkedin.com/in/tom-p-norton/) · Companion to [GTM Health Diagnostic](https://github.com/tom-norton/gtm-health-diagnostic)
+**[Live demo](https://controlroom.streamlit.app/)** · Built by [Tom Norton](https://www.linkedin.com/in/tom-p-norton/) · Companion to [GTM Health Diagnostic](https://github.com/tom-norton/gtm-health-diagnostic)
 
 ![The focus list and an account's drafted next step](docs/img/cockpit.png)
 
@@ -108,7 +108,7 @@ cockpit/
   decisions.py   append-only decision log
   demo_data.py   seeded generator for the demo book
 scripts/         generate_demo_data, check_hubspot, seed_hubspot,
-                 reset_hubspot, build_suggestion_cache
+                 reset_hubspot, build_suggestion_cache, keep_awake
 tests/           pytest, run in CI on every push
 docs/            hubspot-setup.md (click-by-click)
 app.py           Streamlit UI only
