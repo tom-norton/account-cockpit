@@ -34,10 +34,10 @@ HubSpot stopped letting existing accounts create new **legacy private apps** on 
    |---|---|---|
    | `companies` | `crm.objects.companies.read`, `crm.objects.companies.write` | Read the accounts, create the demo companies |
    | `schemas.companies` | `crm.schemas.companies.read`, `crm.schemas.companies.write` | Create the eight `cockpit_*` company properties |
-   | `tasks` | the **read** and **write** task scopes | Create a task when you approve a next step |
+   | `contacts` | `crm.objects.contacts.read`, `crm.objects.contacts.write` | Read and create tasks (see below) |
    | `owners` | `crm.objects.owners.read` | Assign the task to you (optional, but nice) |
 
-   HubSpot's docs don't give the exact name of the task scopes for service keys. Tick whatever the picker shows for tasks, read and write. If the picker offers nothing for tasks, tell Claude what it does show.
+   That's seven scopes in total. There is no "tasks" scope: searching for it finds nothing. HubSpot treats tasks as engagements, like notes and calls, and they use the contacts scopes. `contacts.write` also allows editing contacts, which is broader than this app needs. The app never reads or changes contacts.
 
 6. Click **Update**, then **Create** (top right), then confirm in the dialog.
 7. Copy the key (it starts with `pat-`). You can come back to the key's page to view or rotate it later.

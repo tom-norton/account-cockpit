@@ -17,7 +17,7 @@ from cockpit.hubspot import HubSpot, HubSpotError
 CHECKS = [
     ("Token accepted, companies readable", "GET", "/crm/v3/objects/companies", "companies_read", {"limit": 1}),
     ("Company properties readable (schemas)", "GET", "/crm/v3/properties/companies", "schemas", {}),
-    ("Tasks readable", "GET", "/crm/v3/objects/tasks", "tasks", {"limit": 1}),
+    ("Tasks readable (contacts scopes)", "GET", "/crm/v3/objects/tasks", "tasks", {"limit": 1}),
     ("Owners readable (optional: assigns tasks to you)", "GET", "/crm/v3/owners", "owners", {"limit": 1}),
 ]
 

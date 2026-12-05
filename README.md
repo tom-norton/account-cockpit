@@ -8,7 +8,7 @@ A customer success manager's morning view. It shows which accounts need them tod
 
 ## Why this exists
 
-A health-score dashboard tells a CS team how the book is doing. It doesn't tell a CSM where to spend the next hour. When I ran a book of enterprise accounts, my mornings went on joining health scores, usage, open tickets, renewal dates and my own notes into a short list of who needed me and what to do about it. The score was a starting point that I checked against what I knew first-hand.
+A health-score dashboard tells a CS team how the book is doing. It doesn't tell a CSM where to spend the next hour. When I ran a book of enterprise accounts, deciding what to prioritise meant weighing health scores, usage, open tickets, renewal dates and my own notes together, then working out who needed me and what to do about it. The score was a starting point that I checked against what I knew first-hand.
 
 This prototype does that join and that first pass. The ranking stays transparent and rule-based. Claude explains each flagged account and drafts one concrete next step. The CSM makes the call.
 

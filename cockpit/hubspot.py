@@ -45,7 +45,8 @@ SCOPE_HINT = {
     "companies_read": "crm.objects.companies.read",
     "companies_write": "crm.objects.companies.write",
     "schemas": "crm.schemas.companies.read and crm.schemas.companies.write",
-    "tasks": "the task scopes (search the scope picker for \"tasks\")",
+    "tasks": ("crm.objects.contacts.read and crm.objects.contacts.write (HubSpot has no separate "
+              "tasks scope; tasks use the contacts scopes)"),
     "owners": "crm.objects.owners.read",
 }
 
