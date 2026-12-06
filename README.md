@@ -17,7 +17,7 @@ This prototype does that join and that first pass. The ranking stays transparent
 1. **A focus list.** Today's accounts in three views: *Needs you today*, *Watch*, and *All accounts*. Each shows its score, the main reason, ARR and days to renewal.
 2. **Why each account is on the list.** Every point of the score as a line item ("Weekly active users down 42% vs the prior 4 weeks +30", "Renews in 41 days +20"), plus the CSM's own note, a 12-week usage chart against contracted seats, and open tickets.
 3. **A drafted next step.** One play from a fixed playbook, a two-to-three sentence explanation that cites this account's numbers, and a task title and notes the CSM can edit.
-4. **Approve or reject.** Approving creates a task on the company in HubSpot (live mode). Rejecting asks why. Both are logged, with the draft next to what the person actually sent.
+4. **Approve or reject.** Approving creates a task on the company in HubSpot (live mode). Rejecting asks why: a reason from a short list, plus an optional note. Every decision appears in a log under the list, with Claude's draft task next to what was sent and what changed, and the full log downloads as CSV.
 
 ## How it's built
 
@@ -69,10 +69,10 @@ For each flagged account, `cockpit/suggest.py` sends Claude one **fact sheet**: 
 
 The guard rails are enforced in code rather than left to the prompt:
 
-- **Grounding check.** Any cited signal that didn't actually fire for this account is dropped. A draft left with no valid citation is thrown away and replaced by a rules draft. In the UI, the reasons Claude relied on are shown in bold.
+- **Grounding check.** Any cited signal that didn't actually fire for this account is dropped. A draft left with no valid citation is thrown away and replaced by a rules draft. In the UI, the reasons and the CSM note that Claude relied on are tagged *in draft*.
 - **Nothing breaks without the model.** No API key, a refusal, a network error or bad JSON all fall back to a deterministic rules draft, labelled as such.
 - **Claude never writes.** The only write in the app is the HubSpot task, and it happens only when the person clicks Approve.
-- **Decisions are logged as pairs.** Each approve, edit-then-approve or reject is saved with the original draft beside the final text and any rejection reason. That is the data you would use to judge and improve the drafts over time.
+- **Decisions are logged as pairs.** Each approve, edit-then-approve or reject is saved with the original draft beside the final text, and any rejection reason and note. That is the data you would use to judge and improve the drafts over time.
 
 The model is `claude-opus-5-5` at low effort. Each call is one short, structured request. Server-side refusal fallbacks are on.
 

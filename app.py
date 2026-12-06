@@ -60,12 +60,14 @@ st.markdown("""
   .reason { display: flex; justify-content: space-between; padding: 0.28rem 0;
             border-bottom: 1px solid #EEF0F2; font-size: 0.92rem; }
   .reason .pts { color: #57606a; font-variant-numeric: tabular-nums; }
-  .reason.cited .lbl { font-weight: 600; }
+  .cite { font-size: 0.7rem; font-weight: 600; color: #1F5F5B; background: #E6F0EF;
+          border-radius: 4px; padding: 0.05rem 0.35rem; margin-left: 0.45rem; white-space: nowrap; }
   .why { font-size: 1.0rem; line-height: 1.5; margin: 0.3rem 0 0.6rem 0; }
   .muted { color: #6e7781; font-size: 0.82rem; }
 </style>
 """, unsafe_allow_html=True)
 
+CITE_TAG = "<span class='cite'>in draft</span>"
 TIER_CLASS = {C.TIER_ACT: "act", C.TIER_WATCH: "watch", C.TIER_HEALTHY: "healthy"}
 CACHE_PATH = DATA_DIR / "suggestions_cache.json"
 
@@ -261,12 +263,16 @@ with right:
         st.markdown("#### Why it's on your list")
         if row["reasons"]:
             html = "".join(
-                f"<div class='reason{' cited' if r['code'] in cited else ''}'><span class='lbl'>{r['label']}</span>"
+                f"<div class='reason'><span class='lbl'>{r['label']}"
+                f"{CITE_TAG if r['code'] in cited else ''}</span>"
                 f"<span class='pts'>+{r['points']}</span></div>" for r in row["reasons"])
             st.markdown(html, unsafe_allow_html=True)
+            if draft.get("source") in ("claude", "cache") and cited:
+                st.markdown("<div class='muted'>Tagged <span class='cite' style='margin-left:0'>in draft</span> "
+                            "= a fact Claude's explanation relies on.</div>", unsafe_allow_html=True)
         else:
             st.markdown("<div class='muted'>No flags. Healthy on every signal.</div>", unsafe_allow_html=True)
-        st.markdown("#### CSM note")
+        st.markdown(f"#### CSM note{CITE_TAG if 'csm_note' in cited else ''}", unsafe_allow_html=True)
         st.markdown(f"<div class='note'>{row['sentiment_note']}</div>"
                     f"<div class='muted'>Sentiment: {row['csm_sentiment']} · last touch {row['last_touch_days']} days ago</div>",
                     unsafe_allow_html=True)
@@ -311,7 +317,8 @@ with right:
                          else "Logged. In demo mode nothing is written to HubSpot.")
                 st.success(f"Approved{' with your edits' if done['decision'] == 'approved_with_edits' else ''}. {where}")
             else:
-                st.info(f"Rejected: {done['reject_reason']}. Logged so the drafts can be improved.")
+                extra = f" ({done['reject_note']})" if done.get("reject_note") else ""
+                st.info(f"Rejected: {done['reject_reason']}{extra}. Logged so the drafts can be improved.")
         else:
             subject = st.text_input("Task", value=draft["task_subject"], key=f"subj_{key}", max_chars=120)
             body = st.text_area("Notes", value=draft["task_body"], key=f"body_{key}", height=200)
@@ -323,6 +330,8 @@ with right:
             with b2.popover("Reject", width="stretch"):
                 reason = st.radio("Why?", ["Already handled", "Wrong play", "Facts are wrong", "Not a priority today"],
                                   key=f"why_{key}")
+                note = st.text_input("Anything to add? (optional)", key=f"note_{key}", max_chars=200,
+                                     placeholder="e.g. Spoke to them yesterday")
                 reject = st.button("Confirm reject", key=f"no_{key}")
 
             if approve:
@@ -341,20 +350,38 @@ with right:
                 st.session_state.log.append(entry)
                 st.rerun()
             if reject:
-                entry = decisions.record(key, row["name"], draft, "rejected", reject_reason=reason, mode=mode)
+                entry = decisions.record(key, row["name"], draft, "rejected", reject_reason=reason,
+                                         reject_note=note.strip() or None, mode=mode)
                 st.session_state.decided[key] = entry
                 st.session_state.log.append(entry)
                 st.rerun()
 
-# ── today's decisions (under the list, where there is room) ─────────────────
+# ── today's decisions (full width, so the draft and what was sent sit side by side) ──
 if st.session_state.log:
-    with left:
-        st.markdown("#### Today's decisions")
-        log = pd.DataFrame(st.session_state.log).fillna("")
-        st.dataframe(
-            log[["account", "decision", "final_subject", "reject_reason"]].rename(columns={
-                "account": "Account", "decision": "Decision", "final_subject": "Task",
-                "reject_reason": "Reject reason"}),
-            hide_index=True, width="stretch")
-        st.caption("Each decision is logged with Claude's original draft next to what you sent, "
-                   "so the drafts can be judged and improved over time.")
+    st.divider()
+    st.markdown("#### Today's decisions")
+    log = pd.DataFrame(st.session_state.log).fillna("")
+    play_names = {p: get_play(p).name for p in log["play_id"].unique() if p}
+    def _detail(e):
+        if e["decision"] == "rejected":
+            return " · ".join(x for x in (e["reject_reason"], e.get("reject_note", "")) if x)
+        changed = [part for part, d, f in (("task", "draft_subject", "final_subject"),
+                                           ("notes", "draft_body", "final_body")) if e[d] != e[f]]
+        return f"Edited the {' and '.join(changed)}" if changed else "Sent as drafted"
+    view_log = pd.DataFrame({
+        "Account": log["account"],
+        "Decision": log["decision"].str.replace("_", " ").str.capitalize(),
+        "Play": log["play_id"].map(play_names),
+        "Claude drafted": log["draft_subject"],
+        "You sent": [("Nothing" if d == "rejected" else f) for d, f in zip(log["decision"], log["final_subject"])],
+        "What changed, or why rejected": [_detail(e) for e in log.to_dict("records")],
+    })
+    st.dataframe(view_log, hide_index=True, width="stretch", column_config={
+        "Claude drafted": st.column_config.TextColumn(width="medium"),
+        "You sent": st.column_config.TextColumn(width="medium"),
+    })
+    cap, dl = st.columns([3, 1])
+    cap.caption("Each decision keeps Claude's full draft next to what you sent, or why you rejected it. "
+                "That is the data for judging the drafts and improving them over time.")
+    dl.download_button("Download log", log.to_csv(index=False).encode("utf-8"),
+                       file_name="cockpit_decisions.csv", mime="text/csv", width="stretch")

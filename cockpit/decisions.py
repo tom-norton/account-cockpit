@@ -14,7 +14,7 @@ LOG_PATH = Path(__file__).resolve().parent.parent / "decisions.jsonl"
 
 
 def record(account_key, account_name, draft, decision, final_subject=None, final_body=None,
-           reject_reason=None, hubspot_task_id=None, mode="demo", path=LOG_PATH):
+           reject_reason=None, reject_note=None, hubspot_task_id=None, mode="demo", path=LOG_PATH):
     edited = decision == "approved" and (
         final_subject != draft.get("task_subject") or final_body != draft.get("task_body"))
     entry = {
@@ -30,6 +30,7 @@ def record(account_key, account_name, draft, decision, final_subject=None, final
         "final_subject": final_subject,
         "final_body": final_body,
         "reject_reason": reject_reason,
+        "reject_note": reject_note,
         "hubspot_task_id": hubspot_task_id,
     }
     try:

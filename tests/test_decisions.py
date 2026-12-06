@@ -21,3 +21,10 @@ def test_edited_approval_is_distinguished(tmp_path):
 def test_rejection_keeps_reason(tmp_path):
     e = decisions.record("k", "Acme", DRAFT, "rejected", reject_reason="Wrong play", path=tmp_path / "l.jsonl")
     assert e["decision"] == "rejected" and e["reject_reason"] == "Wrong play"
+
+
+def test_rejection_keeps_note_and_draft(tmp_path):
+    e = decisions.record("k", "Acme", DRAFT, "rejected", reject_reason="Already handled",
+                         reject_note="Spoke to them yesterday", path=tmp_path / "l.jsonl")
+    assert e["reject_note"] == "Spoke to them yesterday"
+    assert e["draft_subject"] == "S" and e["final_subject"] is None
