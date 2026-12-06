@@ -60,14 +60,12 @@ st.markdown("""
   .reason { display: flex; justify-content: space-between; padding: 0.28rem 0;
             border-bottom: 1px solid #EEF0F2; font-size: 0.92rem; }
   .reason .pts { color: #57606a; font-variant-numeric: tabular-nums; }
-  .cite { font-size: 0.7rem; font-weight: 600; color: #1F5F5B; background: #E6F0EF;
-          border-radius: 4px; padding: 0.05rem 0.35rem; margin-left: 0.45rem; white-space: nowrap; }
+  .reason.unused .lbl, .reason.unused .pts { color: #8C959F; }
   .why { font-size: 1.0rem; line-height: 1.5; margin: 0.3rem 0 0.6rem 0; }
   .muted { color: #6e7781; font-size: 0.82rem; }
 </style>
 """, unsafe_allow_html=True)
 
-CITE_TAG = "<span class='cite'>in draft</span>"
 TIER_CLASS = {C.TIER_ACT: "act", C.TIER_WATCH: "watch", C.TIER_HEALTHY: "healthy"}
 CACHE_PATH = DATA_DIR / "suggestions_cache.json"
 
@@ -262,17 +260,18 @@ with right:
     with c1:
         st.markdown("#### Why it's on your list")
         if row["reasons"]:
+            # Only Claude drafts can leave a fact out; mark the exceptions, not the rule.
+            unused = ({r["code"] for r in row["reasons"]} - cited
+                      if draft.get("source") in ("claude", "cache") and cited else set())
             html = "".join(
-                f"<div class='reason'><span class='lbl'>{r['label']}"
-                f"{CITE_TAG if r['code'] in cited else ''}</span>"
+                f"<div class='reason{' unused' if r['code'] in unused else ''}'><span class='lbl'>{r['label']}</span>"
                 f"<span class='pts'>+{r['points']}</span></div>" for r in row["reasons"])
             st.markdown(html, unsafe_allow_html=True)
-            if draft.get("source") in ("claude", "cache") and cited:
-                st.markdown("<div class='muted'>Tagged <span class='cite' style='margin-left:0'>in draft</span> "
-                            "= a fact Claude's explanation relies on.</div>", unsafe_allow_html=True)
+            if unused:
+                st.markdown("<div class='muted'>Greyed out: not used in Claude's draft.</div>", unsafe_allow_html=True)
         else:
             st.markdown("<div class='muted'>No flags. Healthy on every signal.</div>", unsafe_allow_html=True)
-        st.markdown(f"#### CSM note{CITE_TAG if 'csm_note' in cited else ''}", unsafe_allow_html=True)
+        st.markdown("#### CSM note")
         st.markdown(f"<div class='note'>{row['sentiment_note']}</div>"
                     f"<div class='muted'>Sentiment: {row['csm_sentiment']} · last touch {row['last_touch_days']} days ago</div>",
                     unsafe_allow_html=True)

@@ -69,7 +69,7 @@ For each flagged account, `cockpit/suggest.py` sends Claude one **fact sheet**: 
 
 The guard rails are enforced in code rather than left to the prompt:
 
-- **Grounding check.** Any cited signal that didn't actually fire for this account is dropped. A draft left with no valid citation is thrown away and replaced by a rules draft. In the UI, the reasons and the CSM note that Claude relied on are tagged *in draft*.
+- **Grounding check.** Any cited signal that didn't actually fire for this account is dropped. A draft left with no valid citation is thrown away and replaced by a rules draft. In the UI, any reason the draft leaves out is greyed out, so it's visible when Claude has set a fact aside.
 - **Nothing breaks without the model.** No API key, a refusal, a network error or bad JSON all fall back to a deterministic rules draft, labelled as such.
 - **Claude never writes.** The only write in the app is the HubSpot task, and it happens only when the person clicks Approve.
 - **Decisions are logged as pairs.** Each approve, edit-then-approve or reject is saved with the original draft beside the final text, and any rejection reason and note. That is the data you would use to judge and improve the drafts over time.
